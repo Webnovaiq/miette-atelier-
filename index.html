@@ -449,5 +449,155 @@ function toggleLang(){
 updateCart();
 </script>
 
+<style>
+/* MIETTE ATELIER — Luxury Motion */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.miette-reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity 1s cubic-bezier(.22,1,.36,1),
+    transform 1s cubic-bezier(.22,1,.36,1);
+}
+
+.miette-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.miette-image {
+  overflow: hidden;
+}
+
+.miette-image img,
+.product-card img,
+.product img {
+  transition: transform 1.1s cubic-bezier(.2,.7,.2,1);
+}
+
+.miette-image:hover img,
+.product-card:hover img,
+.product:hover img {
+  transform: scale(1.07);
+}
+
+header {
+  animation: mietteHeader 1s ease both;
+}
+
+.hero h1,
+.hero h2 {
+  animation: mietteTitle 1.2s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.hero img {
+  animation: mietteImage 1.5s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.product-card,
+.product {
+  transition:
+    transform .6s cubic-bezier(.2,.8,.2,1),
+    box-shadow .6s ease;
+}
+
+.product-card:hover,
+.product:hover {
+  transform: translateY(-7px);
+}
+
+button,
+a {
+  transition:
+    transform .35s ease,
+    opacity .35s ease,
+    background-color .35s ease;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+@keyframes mietteHeader {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mietteTitle {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mietteImage {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+
+<script>
+(() => {
+  const targets = document.querySelectorAll(
+    'main section:not(.hero), .story, .collection, .banner, footer, .product-card, .product'
+  );
+
+  if (!('IntersectionObserver' in window)) {
+    targets.forEach(el => el.classList.add('is-visible'));
+    return;
+  }
+
+  targets.forEach(el => el.classList.add('miette-reveal'));
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12,
+    rootMargin: '0px 0px -35px 0px'
+  });
+
+  targets.forEach(el => observer.observe(el));
+})();
+</script>
+
 </body>
 </html>
