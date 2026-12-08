@@ -696,5 +696,83 @@ button:active {
 })();
 </script>
 
+<style>
+/* MIETTE LUXURY PARALLAX */
+
+.hero img,
+.story img,
+.banner img {
+  will-change: transform;
+  transition: transform .25s ease-out;
+}
+
+.parallax-wrapper {
+  overflow: hidden;
+  position: relative;
+}
+
+.parallax-image {
+  transform: scale(1.08);
+  will-change: transform;
+}
+
+@media (max-width: 768px) {
+  .parallax-image {
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parallax-image {
+    transform: none !important;
+  }
+}
+</style>
+
+<script>
+(() => {
+  const images = document.querySelectorAll(
+    '.hero img, .story img, .banner img'
+  );
+
+  if (!images.length ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+
+  let ticking = false;
+
+  function updateParallax() {
+    const isMobile = window.innerWidth <= 768;
+    const speed = isMobile ? 0.035 : 0.09;
+
+    images.forEach(img => {
+      const rect = img.getBoundingClientRect();
+
+      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+
+      const center = rect.top + rect.height / 2;
+      const distance = (center - window.innerHeight / 2) * speed;
+
+      img.style.transform =
+        `translate3d(0, ${distance}px, 0) scale(${isMobile ? 1.03 : 1.08})`;
+    });
+
+    ticking = false;
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      requestAnimationFrame(updateParallax);
+      ticking = true;
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  updateParallax();
+})();
+</script>
+
 </body>
 </html>
