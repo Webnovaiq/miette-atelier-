@@ -599,5 +599,102 @@ button:active {
 })();
 </script>
 
+<style>
+#miette-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #f4eee3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+#miette-loader.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.miette-loader-logo {
+  color: #34231e;
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 8vw, 58px);
+  letter-spacing: 7px;
+  animation: logoReveal 1.4s ease both;
+}
+
+.miette-loader-line {
+  width: 100px;
+  height: 2px;
+  background: #d7c5aa;
+  margin-top: 25px;
+  overflow: hidden;
+  position: relative;
+}
+
+.miette-loader-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #9e2937;
+  transform: translateX(-100%);
+  animation: loaderProgress 1.8s ease forwards;
+}
+
+.miette-loader-caption {
+  margin-top: 17px;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #806e5c;
+}
+
+@keyframes logoReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    letter-spacing: 13px;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: 7px;
+  }
+}
+
+@keyframes loaderProgress {
+  to { transform: translateX(0); }
+}
+</style>
+
+<div id="miette-loader" aria-label="Loading MIETTE ATELIER">
+  <div class="miette-loader-logo">MIETTE.</div>
+  <div class="miette-loader-line"></div>
+  <div class="miette-loader-caption">ARTISAN BAKERY</div>
+</div>
+
+<script>
+(() => {
+  const loader = document.getElementById('miette-loader');
+  if (!loader) return;
+
+  const hideLoader = () => {
+    loader.classList.add('hide');
+    setTimeout(() => loader.remove(), 1100);
+  };
+
+  if (document.readyState === 'complete') {
+    setTimeout(hideLoader, 1700);
+  } else {
+    window.addEventListener('load', () => {
+      setTimeout(hideLoader, 1700);
+    }, { once: true });
+  }
+
+  setTimeout(hideLoader, 5000);
+})();
+</script>
+
 </body>
 </html>
