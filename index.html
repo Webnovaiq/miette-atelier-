@@ -774,5 +774,65 @@ button:active {
 })();
 </script>
 
+<style>
+/* MIETTE Elegant Hover Effects */
+
+button, .btn, a {
+  transition: all 0.35s ease;
+}
+
+button:hover, .btn:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+}
+
+nav a {
+  position: relative;
+  text-decoration: none;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.35s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+.product-card,
+.product {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.product-card:hover,
+.product:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 16px 35px rgba(0,0,0,0.09);
+}
+
+.product-card img,
+.product img {
+  transition: transform 0.6s ease;
+}
+
+.product-card:hover img,
+.product:hover img {
+  transform: scale(1.045);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+
 </body>
 </html>
