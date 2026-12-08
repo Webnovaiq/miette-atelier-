@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5edda">
+<title>MIETTE ATELIER | Artisan Bakery</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--cream:#f5edda;
+--red:#982e2b;
+--dark:#29251f;
+--yellow:#e8bd55;
+--white:#fffaf0;
+--muted:#81776a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--dark);font-family:'Cairo',sans-serif;overflow-x:hidden}
+button,a{font:inherit}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer}
+.topline{background:var(--red);color:var(--cream);text-align:center;padding:9px;font-size:10px;letter-spacing:2px}
+header{height:83px;padding:0 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ded3bd;position:sticky;top:0;z-index:50;background:rgba(245,237,218,.96);backdrop-filter:blur(15px)}
+.logo{font-family:'Playfair Display',serif;font-weight:800;font-size:25px;letter-spacing:-1px;direction:ltr}
+.logo span{color:var(--red)}
+.nav{display:flex;align-items:center;gap:34px;font-size:12px;font-weight:600}
+.nav a:hover{color:var(--red)}
+.actions{display:flex;align-items:center;gap:12px}
+.lang{border:0;background:none;font-size:11px;font-weight:700}
+.cart-btn{background:var(--red);color:white;border:0;border-radius:40px;padding:11px 19px;font-size:11px}
+.hero{padding:55px 7% 65px}
+.hero-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.eyebrow{color:var(--red);font-size:10px;font-weight:700;letter-spacing:3px}
+.hero-top small{font-size:10px;color:var(--muted)}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1.4fr .55fr;gap:20px;min-height:510px;align-items:center}
+.hero-copy{padding:15px 0}
+.hero-copy h1{font-size:clamp(48px,7vw,100px);line-height:1.08;letter-spacing:-5px;font-weight:800;margin-bottom:25px}
+.hero-copy h1 span{color:var(--red);font-family:'Playfair Display',serif;font-style:italic;direction:ltr;display:inline-block}
+.hero-copy p{max-width:350px;color:#71685c;font-size:13px;line-height:2.2;margin-bottom:28px}
+.primary{display:inline-flex;background:var(--red);color:white;padding:15px 25px;align-items:center;gap:20px;font-size:12px;border:1px solid var(--red);transition:.3s}
+.primary:hover{background:transparent;color:var(--red)}
+.hero-photo{height:510px;position:relative;overflow:hidden;background:#dfc9a5}
+.hero-photo img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.hero-photo:hover img{transform:scale(1.04)}
+.photo-label{position:absolute;bottom:18px;left:18px;background:var(--cream);padding:12px 17px;font-size:10px;direction:ltr}
+.side-note{display:flex;flex-direction:column;justify-content:space-between;height:100%;padding:20px 0}
+.side-note .vertical{writing-mode:vertical-rl;font-family:'Playfair Display',serif;font-size:18px;color:var(--red);letter-spacing:2px}
+.side-note .number{font-size:11px;color:var(--muted)}
+.marquee{background:var(--red);color:var(--cream);overflow:hidden;padding:16px 0;white-space:nowrap;direction:ltr}
+.marquee-track{display:inline-block;animation:move 25s linear infinite;font-family:'Playfair Display',serif;font-size:25px;letter-spacing:3px}
+.marquee-track span{padding:0 30px}
+@keyframes move{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.section{padding:100px 7%}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:40px}
+.section-head h2{font-size:clamp(35px,5vw,58px);line-height:1.2}
+.section-head h2 span{color:var(--red);font-family:'Playfair Display',serif;font-style:italic}
+.section-head p{font-size:11px;color:var(--muted);line-height:2;max-width:250px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.filter{border:1px solid #cfc2a9;background:transparent;padding:9px 18px;font-size:11px;border-radius:30px;transition:.2s}
+.filter.active,.filter:hover{background:var(--dark);color:var(--cream);border-color:var(--dark)}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.product{min-width:0}
+.product-image{height:310px;overflow:hidden;position:relative;background:#e8ddc8}
+.product-image img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.product:hover img{transform:scale(1.06)}
+.product-tag{position:absolute;top:15px;right:15px;background:var(--cream);padding:7px 12px;font-size:10px}
+.product-info{display:flex;justify-content:space-between;align-items:start;padding:17px 0;gap:10px}
+.product-info h3{font-size:16px;margin-bottom:5px}
+.product-info p{font-size:10px;color:var(--muted)}
+.price{color:var(--red);font-size:13px;font-weight:800;white-space:nowrap;direction:ltr}
+.add{width:100%;border:1px solid var(--dark);background:transparent;padding:11px;font-size:11px;transition:.3s}
+.add:hover{background:var(--red);color:white;border-color:var(--red)}
+.story{background:var(--dark);color:var(--cream);padding:85px 8%;display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.story-image{height:430px;overflow:hidden}
+.story-image img{width:100%;height:100%;object-fit:cover}
+.story-copy .eyebrow{color:var(--yellow)}
+.story-copy h2{font-size:clamp(35px,5vw,62px);line-height:1.3;margin:20px 0}
+.story-copy h2 span{font-family:'Playfair Display',serif;color:var(--yellow);font-style:italic}
+.story-copy p{color:#c9bfae;font-size:12px;line-height:2.5;max-width:440px;margin-bottom:25px}
+.story-link{display:inline-block;color:var(--yellow);border-bottom:1px solid var(--yellow);padding-bottom:8px;font-size:12px}
+.banner{margin:90px 7%;background:var(--yellow);padding:65px 30px;text-align:center}
+.banner .eyebrow{color:var(--red)}
+.banner h2{font-size:clamp(32px,5vw,58px);margin:15px 0}
+.banner p{font-size:12px;margin-bottom:25px}
+.banner a{display:inline-block;background:var(--red);color:white;padding:13px 30px;font-size:12px}
+footer{background:var(--red);color:var(--cream);padding:55px 7% 25px}
+.footer-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-bottom:45px}
+.footer-logo{font-family:'Playfair Display',serif;font-size:34px;direction:ltr}
+.footer-top p{font-size:11px;line-height:2;margin-top:10px}
+.footer-links{display:flex;gap:25px;flex-wrap:wrap;font-size:11px}
+.footer-bottom{border-top:1px solid #ffffff45;padding-top:20px;display:flex;justify-content:space-between;font-size:10px;color:#e9c7b9}
+.overlay{display:none;position:fixed;inset:0;background:#0007;z-index:100}
+.overlay.show{display:block}
+.drawer{position:absolute;top:0;bottom:0;left:0;width:min(420px,90%);background:var(--cream);padding:30px;overflow-y:auto;direction:rtl}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d7cbb5;padding-bottom:20px;margin-bottom:20px}
+.drawer-head h2{font-size:23px}
+.close{background:none;border:0;font-size:25px}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #ded3bd;padding:15px 0;font-size:12px}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{border:1px solid #c7b89d;background:transparent;width:25px;height:25px}
+.total{display:flex;justify-content:space-between;font-weight:800;padding:22px 0}
+.checkout{display:block;width:100%;background:var(--red);color:white;border:0;padding:15px;font-size:12px}
+.empty{text-align:center;color:var(--muted);padding:35px 0;font-size:12px}
+@media(max-width:850px){
+.nav{gap:15px}
+.hero-grid{grid-template-columns:1fr 1.3fr .3fr}
+.hero-copy h1{letter-spacing:-3px}
+.products{grid-template-columns:repeat(2,1fr)}
+.product-image{height:270px}
+.story{gap:30px}
+}
+@media(max-width:600px){
+header{height:70px;padding:0 5%}
+.logo{font-size:21px}
+.nav{display:none}
+.cart-btn{padding:10px 13px}
+.hero{padding:35px 6% 50px}
+.hero-top small{display:none}
+.hero-grid{display:flex;flex-direction:column;align-items:stretch}
+.hero-copy{order:2;text-align:center}
+.hero-copy h1{font-size:58px;letter-spacing:-3px}
+.hero-copy p{margin:0 auto 22px}
+.hero-photo{height:350px;order:1}
+.side-note{display:none}
+.section{padding:70px 6%}
+.section-head{display:block}
+.section-head p{margin-top:15px}
+.products{grid-template-columns:1fr 1fr;gap:14px}
+.product-image{height:190px}
+.product-info{display:block}
+.product-info h3{font-size:13px}
+.price{display:block;margin-top:8px}
+.add{font-size:10px;padding:9px 3px}
+.story{grid-template-columns:1fr;padding:60px 7%;gap:30px}
+.story-image{height:300px}
+.story-copy{text-align:center}
+.banner{margin:55px 6%;padding:45px 15px}
+.footer-top{display:block}
+.footer-links{margin-top:25px}
+.footer-bottom{gap:10px;flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<div class="topline">
+ FRESHLY BAKED · MADE WITH LOVE · EVERY SINGLE DAY
+</div>
+
+<header>
+ <a class="logo" href="#">MIETTE<span>.</span></a>
+ <nav class="nav">
+  <a href="#home">الرئيسية</a>
+  <a href="#collection">المجموعة</a>
+  <a href="#story">قصتنا</a>
+  <a href="#contact">تواصل معنا</a>
+ </nav>
+ <div class="actions">
+  <button class="lang" onclick="toggleLang()">EN / AR</button>
+  <button class="cart-btn" onclick="openCart()">السلة (<span id="cartCount">0</span>)</button>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="hero-top">
+  <span class="eyebrow">THE ART OF BAKING — 2026</span>
+  <small>BAKED FRESH. SERVED WITH LOVE.</small>
+ </div>
+
+ <div class="hero-grid">
+  <div class="hero-copy">
+   <h1>Little<br>things.<br><span>Big joy.</span></h1>
+   <p>مو كل التفاصيل صغيرة… بعضها يصنع أكبر لحظات السعادة. اكتشفي عالمنا من المخبوزات المصنوعة بحب وشغف.</p>
+   <a href="#collection" class="primary">اكتشفي مجموعتنا <span>↙</span></a>
+  </div>
+
+  <div class="hero-photo">
+   <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1200&q=90" alt="Fresh French croissants">
+   <div class="photo-label">01 / THE SIGNATURE CROISSANT</div>
+  </div>
+
+  <div class="side-note">
+   <div class="vertical">MADE WITH PASSION</div>
+   <div class="number">BAGHDAD · IRAQ<br>EST. 2026</div>
+  </div>
+ </div>
+</section>
+
+<div class="marquee">
+ <div class="marquee-track">
+  <span>FRESHLY BAKED ✳</span>
+  <span>MADE WITH LOVE ✳</span>
+  <span>ARTISAN QUALITY ✳</span>
+  <span>FRESHLY BAKED ✳</span>
+  <span>MADE WITH LOVE ✳</span>
+  <span>ARTISAN QUALITY ✳</span>
+ </div>
+</div>
+
+<section class="section" id="collection">
+ <div class="section-head">
+  <div>
+   <div class="eyebrow">A LITTLE SOMETHING FOR YOU</div>
+   <h2>Our <span>favorites.</span></h2>
+  </div>
+  <p>مختاراتنا المميزة، مصنوعة بعناية لتكون كل لقمة تجربة تستحق التكرار.</p>
+ </div>
+
+ <div class="filters">
+  <button class="filter active" onclick="filterProducts('all',this)">الكل</button>
+  <button class="filter" onclick="filterProducts('pastry',this)">معجنات</button>
+  <button class="filter" onclick="filterProducts('cake',this)">حلويات</button>
+  <button class="filter" onclick="filterProducts('bread',this)">خبز</button>
+ </div>
+
+ <div class="products" id="products">
+
+  <article class="product" data-category="pastry">
+   <div class="product-image">
+    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=85" alt="Croissant">
+    <span class="product-tag">BESTSELLER</span>
+   </div>
+   <div class="product-info">
+    <div><h3>كرواسون فرنسي</h3><p>زبدة فرنسية · طبقات هشة</p></div>
+    <span class="price">3,000 د.ع</span>
+   </div>
+   <button class="add" onclick="addItem('كرواسون فرنسي',3000)">+ أضيفي للسلة</button>
+  </article>
+
+  <article class="product" data-category="cake">
+   <div class="product-image">
+    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=85" alt="Chocolate cake">
+   </div>
+   <div class="product-info">
+    <div><h3>كيك الشوكولاتة</h3><p>شوكولاتة غنية · كريمة ناعمة</p></div>
+    <span class="price">8,000 د.ع</span>
+   </div>
+   <button class="add" onclick="addItem('كيك الشوكولاتة',8000)">+ أضيفي للسلة</button>
+  </article>
+
+  <article class="product" data-category="pastry">
+   <div class="product-image">
+    <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=85" alt="Bakery">
+   </div>
+   <div class="product-info">
+    <div><h3>مخبوزات اليوم</h3><p>طازجة من الفرن كل صباح</p></div>
+    <span class="price">4,000 د.ع</span>
+   </div>
+   <button class="add" onclick="addItem('مخبوزات اليوم',4000)">+ أضيفي للسلة</button>
+  </article>
+
+  <article class="product" data-category="cake">
+   <div class="product-image">
+    <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=85" alt="Dessert">
+   </div>
+   <div class="product-info">
+    <div><h3>تارت الفواكه</h3><p>فواكه طازجة · كريمة الفانيلا</p></div>
+    <span class="price">5,000 د.ع</span>
+   </div>
+   <button class="add" onclick="addItem('تارت الفواكه',5000)">+ أضيفي للسلة</button>
+  </article>
+
+  <article class="product" data-category="bread">
+   <div class="product-image">
+    <img src="https://images.unsplash.com/photo-1585478259715-876acc5f0a3d?auto=format&fit=crop&w=700&q=85" alt="Artisan bread">
+   </div>
+   <div class="product-info">
+    <div><h3>خبز حرفي</h3><p>تخمير طبيعي · قشرة مقرمشة</p></div>
+    <span class="price">2,500 د.ع</span>
+   </div>
+   <button class="add" onclick="addItem('خبز حرفي',2500)">+ أضيفي للسلة</button>
+  </article>
+
+  <article class="product" data-category="pastry">
+   <div class="product-image">
+    <img src="https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=700&q=85" alt="Pastries">
+   </div>
+   <div class="product-info">
+    <div><h3>حلويات المخبز</h3><p>تشكيلة مختارة يومياً</p></div>
+    <span class="price">4,500 د.ع</span>
+   </div>
+   <button class="add" onclick="addItem('حلويات المخبز',4500)">+ أضيفي للسلة</button>
+  </article>
+
+ </div>
+</section>
+
+<section class="story" id="story">
+ <div class="story-image">
+  <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=1000&q=85" alt="Artisan baking">
+ </div>
+ <div class="story-copy">
+  <div class="eyebrow">A STORY MADE WITH LOVE</div>
+  <h2>Not just baked.<br><span>Crafted with care.</span></h2>
+  <p>في MIETTE ATELIER نؤمن أن الجمال يكمن في التفاصيل. من اختيار المكونات إلى آخر لمسة، نصنع مخبوزات تحمل روح الحرفة وشغف الطعم الأصيل.</p>
+  <a href="#contact" class="story-link">اكتشفي عالمنا ↙</a>
+ </div>
+</section>
+
+<section class="banner" id="contact">
+ <div class="eyebrow">A LITTLE JOY IS WAITING</div>
+ <h2>Your next favorite bite.</h2>
+ <p>لحظتك اللذيذة القادمة تبدأ من هنا.</p>
+ <a href="#collection">تسوقي الآن</a>
+</section>
+</main>
+
+<footer>
+ <div class="footer-top">
+  <div>
+   <div class="footer-logo">MIETTE ATELIER.</div>
+   <p>Little things. Big joy.<br>Artisan bakery · Baghdad, Iraq</p>
+  </div>
+  <div class="footer-links">
+   <a href="#home">الرئيسية</a>
+   <a href="#collection">المنتجات</a>
+   <a href="#story">قصتنا</a>
+   <a href="#contact">تواصل معنا</a>
+  </div>
+ </div>
+ <div class="footer-bottom">
+  <span>© 2026 MIETTE ATELIER</span>
+  <span>MADE WITH LOVE · BAGHDAD</span>
+ </div>
+</footer>
+
+<div class="overlay" id="cartOverlay" onclick="closeCart(event)">
+ <div class="drawer">
+  <div class="drawer-head">
+   <h2>سلة مشترياتك</h2>
+   <button class="close" onclick="closeCart()">×</button>
+  </div>
+  <div id="cartItems"></div>
+  <div class="total">
+   <span>المجموع</span>
+   <span id="cartTotal">0 د.ع</span>
+  </div>
+  <button class="checkout" onclick="checkout()">إتمام الطلب عبر واتساب</button>
+ </div>
+</div>
+
+<script>
+let cart = [];
+
+function formatPrice(value){
+ return value.toLocaleString('en-US') + ' د.ع';
+}
+
+function addItem(name,price){
+ const existing = cart.find(item=>item.name===name);
+ if(existing){
+  existing.qty++;
+ }else{
+  cart.push({name,price,qty:1});
+ }
+ updateCart();
+ openCart();
+}
+
+function updateCart(){
+ const count = cart.reduce((sum,item)=>sum+item.qty,0);
+ const total = cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+
+ document.getElementById('cartCount').textContent=count;
+ document.getElementById('cartTotal').textContent=formatPrice(total);
+
+ const container=document.getElementById('cartItems');
+
+ if(cart.length===0){
+  container.innerHTML='<div class="empty">سلتك فارغة حالياً. اختاري شيئاً لذيذاً!</div>';
+ }else{
+  container.innerHTML=cart.map((item,index)=>`
+   <div class="cart-item">
+    <div>
+     <strong>${item.name}</strong>
+     <div style="color:#81776a;margin-top:5px">${formatPrice(item.price*item.qty)}</div>
+    </div>
+    <div class="qty">
+     <button onclick="changeQty(${index},-1)">−</button>
+     <span>${item.qty}</span>
+     <button onclick="changeQty(${index},1)">+</button>
+    </div>
+   </div>
+  `).join('');
+ }
+}
+
+function changeQty(index,amount){
+ cart[index].qty+=amount;
+ if(cart[index].qty<=0){
+  cart.splice(index,1);
+ }
+ updateCart();
+}
+
+function openCart(){
+ document.getElementById('cartOverlay').classList.add('show');
+}
+
+function closeCart(event){
+ if(!event || event.target.id==='cartOverlay'){
+  document.getElementById('cartOverlay').classList.remove('show');
+ }
+}
+
+function filterProducts(category,button){
+ document.querySelectorAll('.filter').forEach(btn=>btn.classList.remove('active'));
+ button.classList.add('active');
+
+ document.querySelectorAll('.product').forEach(product=>{
+  product.style.display=
+   category==='all'||product.dataset.category===category
+   ?'':'none';
+ });
+}
+
+function checkout(){
+ if(cart.length===0){
+  alert('السلة فارغة!');
+  return;
+ }
+
+ const phone=''; // أضيفي رقم واتساب المخبز لاحقاً مع رمز الدولة
+ if(!phone){
+  alert('سيتم تفعيل الطلب عبر واتساب بعد إضافة رقم المخبز.');
+  return;
+ }
+
+ const lines=cart.map(item=>
+  item.name+' × '+item.qty+' = '+formatPrice(item.price*item.qty)
+ );
+ const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+ const message='مرحباً، أريد طلب:\n'+lines.join('\n')+'\nالمجموع: '+formatPrice(total);
+
+ window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank');
+}
+
+let english=false;
+
+function toggleLang(){
+ english=!english;
+ alert(english
+  ?'English mode will be fully configured in the next development stage.'
+  :'تم الرجوع إلى العربية.');
+}
+updateCart();
+</script>
+
+</body>
+</html>
